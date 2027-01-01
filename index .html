@@ -1,567 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Md Sameer Akkalkot | Associate DevOps Engineer</title>
-
 <meta name="description" content="Md Sameer Akkalkot - AWS Certified Solutions Architect and Associate DevOps Engineer. Cloud infrastructure, AWS deployments and CI/CD.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #080e1b;
-  --surface: #101a2c;
-  --surface2: #14233b;
-  --text: #edf3ff;
-  --muted: #9baac2;
-  --blue: #4c91ff;
-  --orange: #ff9b45;
-  --border: rgba(255,255,255,.09);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
+:root { --bg:#080e1b; --surface:#101a2c; --surface2:#14233b; --text:#edf3ff; --muted:#9baac2; --blue:#4c91ff; --orange:#ff9b45; --border:rgba(255,255,255,.09); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.7; }
+a { color:inherit; text-decoration:none; }
+.container { width:min(1100px,90%); margin:auto; }
 
 /* NAVBAR */
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,14,27,.93);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.logo span { color: var(--blue); }
-
-.nav-links {
-  display: flex;
-  gap: 27px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 13px;
-  color: var(--muted);
-  transition: .2s;
-}
-
-.nav-links a:hover { color: var(--blue); }
-
-.menu-btn {
-  display: none;
-  background: none;
-  border: 1px solid var(--border);
-  color: white;
-  padding: 7px 12px;
-  border-radius: 6px;
-  font-size: 19px;
-  cursor: pointer;
-}
+nav { position:sticky; top:0; z-index:100; background:rgba(8,14,27,.93); backdrop-filter:blur(15px); border-bottom:1px solid var(--border); }
+.nav-inner { height:76px; display:flex; align-items:center; justify-content:space-between; }
+.logo { font-size:22px; font-weight:800; letter-spacing:-1px; }
+.logo span { color:var(--blue); }
+.nav-links { display:flex; gap:27px; list-style:none; }
+.nav-links a { font-size:13px; color:var(--muted); transition:.2s; }
+.nav-links a:hover { color:var(--blue); }
+.menu-btn { display:none; background:none; border:1px solid var(--border); color:white; padding:7px 12px; border-radius:6px; font-size:19px; cursor:pointer; }
 
 /* HERO */
-
-.hero {
-  min-height: 620px;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 50px;
-  padding-top: 75px;
-  padding-bottom: 85px;
-}
-
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: rgba(76,145,255,.08);
-  border: 1px solid rgba(76,145,255,.3);
-  color: #91bbff;
-  border-radius: 30px;
-  padding: 7px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 25px;
-}
-
-.green-dot {
-  width: 7px;
-  height: 7px;
-  background: #4cdaa0;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #4cdaa0;
-}
-
-.hero h1 {
-  font-size: clamp(40px,5.2vw,65px);
-  line-height: 1.12;
-  letter-spacing: -3px;
-  margin-bottom: 18px;
-}
-
-.hero h1 span { color: var(--blue); }
-
-.hero h2 {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--orange);
-  margin-bottom: 17px;
-}
-
-.hero p {
-  max-width: 540px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 11px 19px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .25s;
-}
-
-.primary {
-  background: var(--blue);
-  color: white;
-}
-
-.primary:hover {
-  background: #3278e8;
-  transform: translateY(-3px);
-}
-
-.outline {
-  border: 1px solid var(--border);
-}
-
-.outline:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.hero-note {
-  margin-top: 25px;
-  font-size: 11px;
-  color: var(--muted);
-}
+.hero { min-height:620px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:50px; padding-top:75px; padding-bottom:85px; }
+.availability { display:inline-flex; align-items:center; gap:9px; background:rgba(76,145,255,.08); border:1px solid rgba(76,145,255,.3); color:#91bbff; border-radius:30px; padding:7px 14px; font-size:11px; font-weight:700; letter-spacing:1px; margin-bottom:25px; }
+.green-dot { width:7px; height:7px; background:#4cdaa0; border-radius:50%; box-shadow:0 0 10px #4cdaa0; }
+.hero h1 { font-size:clamp(40px,5.2vw,65px); line-height:1.12; letter-spacing:-3px; margin-bottom:18px; }
+.hero h1 span { color:var(--blue); }
+.hero h2 { font-size:17px; font-weight:600; color:var(--orange); margin-bottom:17px; }
+.hero p { max-width:540px; color:var(--muted); font-size:14px; }
+.buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.btn { display:inline-block; padding:11px 19px; border-radius:7px; font-size:12px; font-weight:700; transition:.25s; }
+.primary { background:var(--blue); color:white; }
+.primary:hover { background:#3278e8; transform:translateY(-3px); }
+.outline { border:1px solid var(--border); }
+.outline:hover { border-color:var(--blue); color:var(--blue); }
+.hero-note { margin-top:25px; font-size:11px; color:var(--muted); }
 
 /* CLOUD INFRASTRUCTURE VISUAL */
-
-.cloud-visual {
-  position: relative;
-  height: 390px;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 50% 45%,rgba(44,112,221,.23),transparent 60%),
-    #0d192b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.orbit {
-  position: absolute;
-  width: 270px;
-  height: 270px;
-  border: 1px solid rgba(76,145,255,.18);
-  border-radius: 50%;
-}
-
-.orbit.two {
-  width: 350px;
-  height: 350px;
-}
-
-.orbit.three {
-  width: 190px;
-  height: 190px;
-}
-
-.cloud-center {
-  width: 120px;
-  height: 120px;
-  border-radius: 25px;
-  background: linear-gradient(145deg,#173b6b,#102541);
-  border: 1px solid rgba(76,145,255,.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 55px;
-  box-shadow: 0 0 55px rgba(76,145,255,.2);
-  z-index: 2;
-}
-
-.tech-box {
-  position: absolute;
-  background: #172943;
-  border: 1px solid rgba(76,145,255,.3);
-  border-radius: 8px;
-  padding: 8px 13px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #c5dcff;
-  z-index: 3;
-}
-
-.tech-box.one { top: 13%; left: 8%; }
-.tech-box.two { top: 16%; right: 8%; }
-.tech-box.three { bottom: 23%; left: 7%; }
-.tech-box.four { bottom: 17%; right: 8%; }
-.tech-box.five {
-  bottom: 5%;
-  left: 40%;
-  color: var(--orange);
-}
+.cloud-visual { position:relative; height:390px; border:1px solid var(--border); border-radius:22px; background:radial-gradient(circle at 50% 45%,rgba(44,112,221,.23),transparent 60%),#0d192b; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.orbit { position:absolute; width:270px; height:270px; border:1px solid rgba(76,145,255,.18); border-radius:50%; }
+.orbit.two { width:350px; height:350px; }
+.orbit.three { width:190px; height:190px; }
+.cloud-center { width:120px; height:120px; border-radius:25px; background:linear-gradient(145deg,#173b6b,#102541); border:1px solid rgba(76,145,255,.5); display:flex; align-items:center; justify-content:center; font-size:55px; box-shadow:0 0 55px rgba(76,145,255,.2); z-index:2; }
+.tech-box { position:absolute; background:#172943; border:1px solid rgba(76,145,255,.3); border-radius:8px; padding:8px 13px; font-size:11px; font-weight:700; color:#c5dcff; z-index:3; }
+.tech-box.one { top:13%; left:8%; }
+.tech-box.two { top:16%; right:8%; }
+.tech-box.three { bottom:23%; left:7%; }
+.tech-box.four { bottom:17%; right:8%; }
+.tech-box.five { bottom:5%; left:40%; color:var(--orange); }
 
 /* SECTION COMMON */
-
-section { padding: 78px 0; }
-
-.section-title {
-  font-size: 30px;
-  letter-spacing: -1px;
-  margin-bottom: 8px;
-}
-
-.section-title span { color: var(--blue); }
-
-.section-sub {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 32px;
-}
+section { padding:78px 0; }
+.section-title { font-size:30px; letter-spacing:-1px; margin-bottom:8px; }
+.section-title span { color:var(--blue); }
+.section-sub { color:var(--muted); font-size:13px; margin-bottom:32px; }
 
 /* ABOUT */
-
-.about-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 32px;
-}
-
-.about-card p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 15px;
-}
-
-.about-card p:last-child { margin-bottom: 0; }
+.about-card { background:var(--surface); border:1px solid var(--border); border-radius:13px; padding:32px; }
+.about-card p { color:var(--muted); font-size:14px; margin-bottom:15px; }
+.about-card p:last-child { margin-bottom:0; }
 
 /* SKILLS */
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-}
-
-.skill-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 23px;
-  transition: .25s;
-}
-
-.skill-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--blue);
-  background: var(--surface2);
-}
-
-.skill-icon {
-  font-size: 26px;
-  margin-bottom: 12px;
-}
-
-.skill-card h3 {
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.skill-card p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.8;
-}
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.skill-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:23px; transition:.25s; }
+.skill-card:hover { transform:translateY(-5px); border-color:var(--blue); background:var(--surface2); }
+.skill-icon { font-size:26px; margin-bottom:12px; }
+.skill-card h3 { font-size:14px; margin-bottom:8px; }
+.skill-card p { font-size:12px; color:var(--muted); line-height:1.8; }
 
 /* EXPERIENCE */
-
-.timeline {
-  border-left: 2px solid rgba(76,145,255,.5);
-  margin-left: 10px;
-  padding-left: 28px;
-}
-
-.experience-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-}
-
-.experience-card::before {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--blue);
-  border-radius: 50%;
-  left: -35px;
-  top: 30px;
-  box-shadow: 0 0 12px var(--blue);
-}
-
-.experience-card h3 { font-size: 18px; }
-
-.experience-date {
-  color: var(--orange);
-  font-size: 12px;
-  margin: 5px 0 15px;
-}
-
-.client-tag {
-  display: inline-block;
-  background: rgba(76,145,255,.1);
-  color: #91bbff;
-  border: 1px solid rgba(76,145,255,.25);
-  border-radius: 5px;
-  font-size: 11px;
-  padding: 4px 9px;
-  margin-bottom: 15px;
-}
-
-.experience-card h4 {
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.experience-card ul {
-  padding-left: 19px;
-}
-
-.experience-card li {
-  color: var(--muted);
-  font-size: 13px;
-  padding: 4px 0;
-}
-
-.tech-stack {
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.tech-stack strong { color: var(--text); }
+.timeline { border-left:2px solid rgba(76,145,255,.5); margin-left:10px; padding-left:28px; }
+.experience-card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:28px; }
+.experience-card::before { content:""; position:absolute; width:12px; height:12px; background:var(--blue); border-radius:50%; left:-35px; top:30px; box-shadow:0 0 12px var(--blue); }
+.experience-card h3 { font-size:18px; }
+.experience-date { color:var(--orange); font-size:12px; margin:5px 0 15px; }
+.client-tag { display:inline-block; background:rgba(76,145,255,.1); color:#91bbff; border:1px solid rgba(76,145,255,.25); border-radius:5px; font-size:11px; padding:4px 9px; margin-bottom:15px; }
+.experience-card h4 { font-size:14px; margin-bottom:12px; }
+.experience-card ul { padding-left:19px; }
+.experience-card li { color:var(--muted); font-size:13px; padding:4px 0; }
+.tech-stack { margin-top:18px; padding-top:15px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; }
+.tech-stack strong { color:var(--text); }
 
 /* CERTIFICATION */
-
-.cert-card {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-  background: linear-gradient(110deg,#142b4c,#101a2c);
-  border: 1px solid rgba(76,145,255,.35);
-  border-radius: 13px;
-  padding: 28px;
-  margin-bottom: 15px;
-}
-
-.cert-icon {
-  font-size: 45px;
-  min-width: 55px;
-  text-align: center;
-}
-
-.cert-card h3 { font-size: 16px; }
-
-.cert-card p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.cert-link {
-  display: inline-block;
-  color: var(--blue);
-  font-size: 12px;
-  margin-top: 10px;
-}
+.cert-card { display:flex; align-items:center; gap:23px; background:linear-gradient(110deg,#142b4c,#101a2c); border:1px solid rgba(76,145,255,.35); border-radius:13px; padding:28px; margin-bottom:15px; }
+.cert-icon { font-size:45px; min-width:55px; text-align:center; }
+.cert-card h3 { font-size:16px; }
+.cert-card p { font-size:12px; color:var(--muted); margin-top:4px; }
+.cert-link { display:inline-block; color:var(--blue); font-size:12px; margin-top:10px; }
 
 /* EDUCATION */
-
-.education-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 12px;
-}
-
-.education-card h3 { font-size: 16px; }
-
-.education-card p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 5px;
-}
+.education-card { background:var(--surface); border:1px solid var(--border); padding:25px; border-radius:12px; }
+.education-card h3 { font-size:16px; }
+.education-card p { font-size:13px; color:var(--muted); margin-top:5px; }
 
 /* CONTACT */
-
-.contact {
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 0%,rgba(76,145,255,.14),transparent 65%),
-    var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 55px 25px;
-}
-
-.contact p {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-.contact-info {
-  margin-top: 25px;
-  color: var(--blue);
-  font-size: 14px;
-}
+.contact { text-align:center; background:radial-gradient(circle at 50% 0%,rgba(76,145,255,.14),transparent 65%),var(--surface); border:1px solid var(--border); border-radius:16px; padding:55px 25px; }
+.contact p { font-size:14px; color:var(--muted); margin-top:12px; }
+.contact-info { margin-top:25px; color:var(--blue); font-size:14px; }
 
 /* FOOTER */
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-}
+footer { border-top:1px solid var(--border); padding:24px 0; text-align:center; color:var(--muted); font-size:11px; }
 
 /* ANIMATION */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
 
 /* MOBILE */
-
 @media(max-width:800px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .cloud-visual { height: 340px; }
-
-  .skills-grid { grid-template-columns: repeat(2,1fr); }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    padding: 20px;
-    background: #101a2c;
-    flex-direction: column;
-    gap: 17px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-links.open { display: flex; }
-
-  .menu-btn { display: block; }
+  .hero { grid-template-columns:1fr; gap:35px; }
+  .cloud-visual { height:340px; }
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+  .nav-links { display:none; position:absolute; top:76px; left:0; right:0; padding:20px; background:#101a2c; flex-direction:column; gap:17px; border-bottom:1px solid var(--border); }
+  .nav-links.open { display:flex; }
+  .menu-btn { display:block; }
 }
-
 @media(max-width:480px) {
-  .skills-grid { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 42px; }
-  .section-title { font-size: 25px; }
-  .experience-card { padding: 20px; }
-  .cert-card { align-items: flex-start; padding: 20px; }
-  .cloud-visual { height: 290px; }
-  .orbit.two { width: 280px; height: 280px; }
-  .tech-box { font-size: 9px; padding: 7px 9px; }
+  .skills-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:42px; }
+  .section-title { font-size:25px; }
+  .experience-card { padding:20px; }
+  .cert-card { align-items:flex-start; padding:20px; }
+  .cloud-visual { height:290px; }
+  .orbit.two { width:280px; height:280px; }
+  .tech-box { font-size:9px; padding:7px 9px; }
 }
 
 /* REDUCED MOTION */
-
 @media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior: auto; }
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  .reveal { opacity:1; transform:none; }
 }
 </style>
 </head>
@@ -569,11 +144,9 @@ footer {
 <body>
 
 <!-- NAVIGATION -->
-
 <nav>
   <div class="container nav-inner">
     <a href="#" class="logo">SAMEER<span>.</span></a>
-
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -582,7 +155,6 @@ footer {
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-
     <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </div>
 </nav>
@@ -590,11 +162,8 @@ footer {
 <main class="container">
 
 <!-- HERO -->
-
 <header class="hero">
-
   <div class="reveal">
-
     <div class="availability">
       <span class="green-dot"></span>
       AWS CERTIFIED SOLUTIONS ARCHITECT
@@ -617,24 +186,17 @@ footer {
 
     <div class="buttons">
       <a href="resume.pdf" class="btn primary" target="_blank" rel="noopener">View Resume ↗</a>
-
-      <a href="https://github.com/Mohmad-Sameer"
-         class="btn outline" target="_blank" rel="noopener">GitHub ↗</a>
-
-      <a href="https://www.linkedin.com/in/mohmadsameer/"
-         class="btn outline" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/Mohmad-Sameer" class="btn outline" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/mohmadsameer/" class="btn outline" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
 
     <div class="hero-note">
       📍Bengaluru, Karnataka, India
     </div>
-
   </div>
 
   <!-- CLOUD INFRASTRUCTURE GRAPHIC -->
-
   <div class="cloud-visual reveal">
-
     <div class="orbit two"></div>
     <div class="orbit"></div>
     <div class="orbit three"></div>
@@ -646,30 +208,23 @@ footer {
     <div class="tech-box five">INFRASTRUCTURE</div>
 
     <div class="cloud-center">☁</div>
-
   </div>
-
 </header>
 
 <!-- ABOUT -->
-
 <section id="about" class="reveal">
-
   <h2 class="section-title">About <span>Me</span></h2>
-
   <p class="section-sub">
     Cloud infrastructure, automation and reliable deployments.
   </p>
 
   <div class="about-card">
-
     <p>
       I am an AWS Certified Solutions Architect – Associate
       and Associate DevOps Engineer with professional
       experience in AWS cloud deployments, Linux server
       management and production support.
     </p>
-
     <p>
       At Vizionexl Technologies, I work on full-stack web
       application deployments for the Future-Tech client.
@@ -677,257 +232,158 @@ footer {
       configuring Nginx reverse proxies, monitoring backend
       services using PM2 and migrating databases to Amazon RDS.
     </p>
-
     <p>
       I also work with Git, Jenkins and GitHub Actions for
       deployment automation, along with IAM permissions,
       security groups and Linux server troubleshooting.
     </p>
-
     <p>
       I believe in continuous learning, solving infrastructure
       challenges and building reliable cloud environments.
     </p>
-
   </div>
-
 </section>
 
 <!-- SKILLS -->
-
 <section id="skills" class="reveal">
-
   <h2 class="section-title">Technical <span>Expertise</span></h2>
-
   <p class="section-sub">
     Technologies and tools across cloud infrastructure and DevOps.
   </p>
 
   <div class="skills-grid">
-
     <div class="skill-card">
       <div class="skill-icon">☁️</div>
       <h3>AWS Cloud</h3>
       <p>EC2 · VPC · IAM · S3 · EBS · AMI · RDS · Route 53 · ALB/ELB</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">🐧</div>
       <h3>Linux Administration</h3>
       <p>Linux server management · SSH · Bash · Shell Commands</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">🐳</div>
       <h3>Containers & Orchestration</h3>
       <p>Docker · Kubernetes</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">⚙️</div>
       <h3>CI/CD Automation</h3>
       <p>Jenkins · GitHub Actions · Build and Deployment Pipelines</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">🏗️</div>
       <h3>Infrastructure as Code</h3>
       <p>Terraform · Infrastructure Provisioning</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">📊</div>
       <h3>Monitoring & Troubleshooting</h3>
       <p>Grafana · PM2 · Application Logs · Root Cause Analysis</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">🔀</div>
       <h3>Version Control</h3>
       <p>Git · GitHub · Version Management</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">💻</div>
       <h3>Scripting</h3>
       <p>Bash · Python</p>
     </div>
-
     <div class="skill-card">
       <div class="skill-icon">🌐</div>
       <h3>Web & Application Services</h3>
       <p>Nginx · Node.js · React · MySQL · Amazon RDS</p>
     </div>
-
   </div>
-
 </section>
 
 <!-- EXPERIENCE -->
-
 <section id="experience" class="reveal">
-
   <h2 class="section-title">Professional <span>Experience</span></h2>
-
   <p class="section-sub">
     My professional journey in cloud infrastructure and DevOps.
   </p>
 
   <div class="timeline">
-
     <article class="experience-card">
-
       <h3>Associate DevOps Engineer</h3>
-
       <div class="experience-date">
         Vizionelx Technologies, Karnataka | May 2025 – Present
       </div>
-
       <div class="client-tag">
         Client: Future-Tech
       </div>
-
       <h4>Full-Stack Web Application Deployment – AWS</h4>
-
       <ul>
-        <li>
-          Provisioned and managed 5+ AWS EC2 instances
-          across development, staging and production environments.
-        </li>
-
-        <li>
-          Handled Linux server setup and SSH-based remote
-          administration using MobaXterm.
-        </li>
-
-        <li>
-          Monitored backend services using PM2, configuring
-          automatic restarts and log monitoring to maintain
-          99%+ uptime.
-        </li>
-
-        <li>
-          Resolved 10+ production incidents involving SMTP
-          restrictions and application runtime errors through
-          root-cause analysis.
-        </li>
-
-        <li>
-          Managed IAM-based access and AWS Security Groups
-          for a five-member team.
-        </li>
-
-        <li>
-          Configured Nginx reverse proxy to route production
-          traffic between frontend and backend services.
-        </li>
-
-        <li>
-          Migrated local MySQL database to Amazon RDS
-          without data loss during live cutover.
-        </li>
-
-        <li>
-          Used Jenkins for automated build and deployment jobs
-          and GitHub Actions for automated builds in other projects.
-        </li>
-
-        <li>
-          Maintained deployment documentation and collaborated
-          with developers and client teams in an Agile environment.
-        </li>
+        <li>Provisioned and managed 5+ AWS EC2 instances across development, staging and production environments.</li>
+        <li>Handled Linux server setup and SSH-based remote administration using MobaXterm.</li>
+        <li>Monitored backend services using PM2, configuring automatic restarts and log monitoring to maintain 99%+ uptime.</li>
+        <li>Resolved 10+ production incidents involving SMTP restrictions and application runtime errors through root-cause analysis.</li>
+        <li>Managed IAM-based access and AWS Security Groups for a five-member team.</li>
+        <li>Configured Nginx reverse proxy to route production traffic between frontend and backend services.</li>
+        <li>Migrated local MySQL database to Amazon RDS without data loss during live cutover.</li>
+        <li>Used Jenkins for automated build and deployment jobs and GitHub Actions for automated builds in other projects.</li>
+        <li>Maintained deployment documentation and collaborated with developers and client teams in an Agile environment.</li>
       </ul>
-
       <div class="tech-stack">
         <strong>Technology Stack:</strong>
         AWS EC2 · Nginx · PM2 · Node.js · React (Vite) ·
         MySQL · Amazon RDS · Git · Bash
       </div>
-
     </article>
-
   </div>
-
 </section>
 
 <!-- CERTIFICATIONS -->
-
 <section id="certifications" class="reveal">
-
   <h2 class="section-title">Professional <span>Certifications</span></h2>
-
   <p class="section-sub">
     Certifications and professional learning.
   </p>
 
   <div class="cert-card">
-
     <div class="cert-icon">🏅</div>
-
     <div>
       <h3>AWS Certified Solutions Architect – Associate</h3>
-
       <p>Amazon Web Services (AWS)</p>
-
       <p>Credential: SAA-C03</p>
-
-      <p>Validity: 2027</p>
-
-      <!-- Replace # with your actual certificate URL -->
+      <p>Validity: Nov 2027</p>
       <a href="https://drive.google.com/file/d/1ioIzYb2Is7STmD16DuvgGeOe1hNFlxkq/view?usp=drive_link" class="cert-link">View Certificate ↗</a>
     </div>
-
   </div>
 
   <div class="cert-card">
-
     <div class="cert-icon">📜</div>
-
     <div>
       <h3>AWS Foundational and Architecting Course</h3>
-
       <p>AWS Cloud Training</p>
-
-      <!-- Replace # with your actual certificate URL -->
       <a href="https://drive.google.com/file/d/1iPQsLP0q78vTe1_U4VoGWVy7f3yaimJT/view?usp=sharing" class="cert-link">View Certificate ↗</a>
     </div>
-
   </div>
-
 </section>
 
 <!-- EDUCATION -->
-
 <section id="education" class="reveal">
-
   <h2 class="section-title">Education</h2>
-
   <p class="section-sub">
     Academic background.
   </p>
 
   <div class="education-card">
-
     <h3>Bachelor of Engineering – Electronics & Communication</h3>
-
     <p>SECAB Institute of Engineering and Technology, Bijapur</p>
-
     <p>Visvesvaraya Technological University</p>
-
     <p>2019 – 2024</p>
-
   </div>
-
 </section>
 
 <!-- CONTACT -->
-
 <section id="contact" class="reveal">
-
   <div class="contact">
-
     <h2 class="section-title">Let's <span>Connect</span></h2>
-
     <p>
       Interested in cloud infrastructure, DevOps engineering
       and building reliable systems. Feel free to connect
@@ -939,27 +395,16 @@ footer {
     </div>
 
     <div class="buttons" style="justify-content:center">
-
-      <a href="mailto:sameerakkalkot07@gmail.com"
-         class="btn primary">Email Me ↗</a>
-
-      <a href="tel:+918792772760"
-         class="btn outline">Call Me ↗</a>
-
-      <a href="https://www.linkedin.com/in/mohmadsameer/"
-         class="btn outline" target="_blank" rel="noopener">LinkedIn ↗</a>
-
-      <a href="https://github.com/Mohmad-Sameer"
-         class="btn outline" target="_blank" rel="noopener">GitHub ↗</a>
-
+      <a href="mailto:sameerakkalkot07@gmail.com" class="btn primary">Email Me ↗</a>
+      <a href="tel:+918792772760" class="btn outline">Call Me ↗</a>
+      <a href="https://www.linkedin.com/in/mohmadsameer/" class="btn outline" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/Mohmad-Sameer" class="btn outline" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
 
     <p style="margin-top:25px">
       sameerakkalkot07@gmail.com
     </p>
-
   </div>
-
 </section>
 
 </main>
@@ -973,9 +418,7 @@ footer {
 </footer>
 
 <script>
-
 // MOBILE NAVIGATION
-
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
@@ -992,7 +435,6 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 // SCROLL ANIMATIONS
-
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -1005,8 +447,176 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
-
 </script>
 
+<!-- EXTRA ANIMATIONS -->
+<script>
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    main { overflow-x: clip; }
+    .pre-deal { opacity: 0; }
+
+    .progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 101;
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      transform-origin: left; transform: scaleX(0);
+    }
+
+    .terminal {
+      font: 13px ui-monospace, Consolas, monospace;
+      color: #4cdaa0; min-height: 1.7em; margin: -6px 0 14px;
+    }
+    .terminal::after { content: "▍"; }
+
+    .orbit::after {
+      content: ""; position: absolute; top: -4px; left: calc(50% - 4px);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--blue); box-shadow: 0 0 12px var(--blue);
+    }
+    .orbit.two::after { background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+
+    .skill-card:hover {
+      background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(76,145,255,.22), transparent 70%);
+    }
+
+    .timeline { position: relative; border-left-color: transparent; }
+    .timeline::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -2px; width: 2px;
+      background: rgba(76,145,255,.7);
+      transform-origin: top; transform: scaleY(var(--draw, 1));
+    }
+
+    .cert-card { position: relative; overflow: hidden; }
+    .cert-card::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.09), transparent);
+      transition: left .7s; pointer-events: none;
+    }
+    .cert-card:hover::after { left: 120%; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .orbit { animation: spin 14s linear infinite; }
+      .orbit.two { animation-duration: 22s; animation-direction: reverse; }
+      .orbit.three { animation-duration: 9s; }
+      .tech-box { animation: float 4s ease-in-out infinite; }
+      .tech-box.two { animation-delay: -.8s; }
+      .tech-box.three { animation-delay: -1.6s; }
+      .tech-box.four { animation-delay: -2.4s; }
+      .tech-box.five { animation-delay: -3.2s; }
+      .cloud-center { animation: pulse 3s ease-in-out infinite; }
+      .terminal::after { animation: blink 1s steps(1) infinite; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float { 50% { transform: translateY(-9px); } }
+    @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 85px rgba(76,145,255,.45); } }
+    @keyframes blink { 50% { opacity: 0; } }
+  `;
+  document.head.appendChild(style);
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll progress bar + timeline that draws itself
+  const bar = document.createElement("div");
+  bar.className = "progress";
+  document.body.prepend(bar);
+  const timeline = document.querySelector(".timeline");
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    const r = timeline.getBoundingClientRect();
+    const drawn = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / r.height));
+    timeline.style.setProperty("--draw", calm ? 1 : drawn);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  // Glow that follows the mouse on skill cards
+  const grid = document.querySelector(".skills-grid");
+  const cards = [...grid.children];
+  cards.forEach(card => card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
+
+  // Terminal typing line under your job title
+  const term = document.createElement("div");
+  term.className = "terminal";
+  term.setAttribute("aria-hidden", "true");
+  document.querySelector(".hero h2").after(term);
+
+  const commands = [
+    "terraform apply",
+    "docker build -t app .",
+    "git push origin main",
+    "sudo systemctl reload nginx"
+  ];
+
+  if (calm) {
+    term.textContent = "$ " + commands[0];
+    return; // skip the moving effects below
+  }
+
+  let c = 0, n = 0, step = 1;
+  (function type() {
+    n += step;
+    term.textContent = "$ " + commands[c].slice(0, n);
+    let wait = step > 0 ? 80 : 35;
+    if (n === commands[c].length) { step = -1; wait = 1600; }
+    else if (n === 0) { step = 1; c = (c + 1) % commands.length; wait = 300; }
+    setTimeout(type, wait);
+  })();
+
+  function whenSeen(el, run, threshold) {
+    new IntersectionObserver((entries, observer) => {
+      if (entries[0].isIntersecting) { observer.disconnect(); run(); }
+    }, { threshold }).observe(el);
+  }
+
+  function enter(el, frames, options) {
+    el.classList.remove("pre-deal");
+    el.animate(frames, { fill: "backwards", easing: "ease-in-out", ...options });
+  }
+
+  // CARD SPREAD: cards appear as a fanned stack, then fly into the grid
+  cards.forEach(card => card.classList.add("pre-deal"));
+
+  if (innerWidth > 800 && grid.offsetHeight < innerHeight * 1.4) {
+    whenSeen(grid, () => {
+      const g = grid.getBoundingClientRect();
+      cards.forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        const x = g.left + g.width / 2 - (r.left + r.width / 2);
+        const y = g.top + g.height / 2 - (r.top + r.height / 2);
+        const stack = `translate(${x}px, ${y}px) rotate(${(i - 4) * 6}deg)`;
+        enter(card, [
+          { opacity: 0, transform: `${stack} scale(.6)` },
+          { opacity: 1, transform: `${stack} scale(1)`, offset: .35 },
+          { opacity: 1, transform: "none" }
+        ], { duration: 1500, delay: i * 50 });
+      });
+    }, .5);
+  } else {
+    // Small screens: cards slide in from alternate sides
+    cards.forEach((card, i) => whenSeen(card, () => enter(card, [
+      { opacity: 0, transform: `translateX(${i % 2 ? 60 : -60}px) rotate(${i % 2 ? 5 : -5}deg)` },
+      { opacity: 1, transform: "none" }
+    ], { duration: 600 }), .3));
+  }
+
+  // Experience points appear one by one, like pipeline steps
+  document.querySelectorAll(".experience-card li").forEach((li, i) => {
+    li.classList.add("pre-deal");
+    whenSeen(li, () => enter(li, [
+      { opacity: 0, transform: "translateX(-24px)" },
+      { opacity: 1, transform: "none" }
+    ], { duration: 500, delay: (i % 4) * 90 }), .8);
+  });
+})();
+</script>
 </body>
 </html>
